@@ -6,5 +6,5 @@ para valorar Karate OS durante el periodo de prueba. No está permitido copiar, 
 descompilar, hacer ingeniería inversa, redistribuir ni usar el código, el diseño o los textos
 en otros productos sin autorización escrita del titular.
 
-Contacto: rafalopez75@gmail.com
+Contacto: soporte@karateos.com
 Referencia de esta copia: KOS-3e503ba-20261201-demo-publica
