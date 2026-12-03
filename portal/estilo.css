@@ -94,7 +94,14 @@
   /* Portal del alumno: menú con aspecto de lista de texto */
   #portal .learner-nav button{background:transparent;border:0;border-left:2px solid transparent;border-radius:0;font-weight:500;text-align:left}
   #portal .learner-nav button[aria-pressed=true]{border-left-color:var(--kos-red);color:#fff;font-weight:700;background:#ffffff08}
-  #portal .competition-nav-button img{display:none}
+  /* Botón «Competición» del portal del alumno: solo aparece a quien compite y tiene una competición asignada. Es el único botón dorado del menú y aparece con un destello. */
+  #portal .learner-nav .competition-nav-button{position:relative;overflow:hidden;margin-top:10px;padding:12px 14px;border:1px solid #a8834a;border-left:3px solid #e9b86a;border-radius:var(--kos-r-sm);background:linear-gradient(135deg,#2b2113 0%,#17130d 65%);color:#ffda9b;font-weight:700;letter-spacing:.02em;box-shadow:0 0 0 1px #e9b86a1f,0 8px 22px -10px #e9b86a80;animation:kos-emerge .7s cubic-bezier(.2,.8,.2,1) both}
+  #portal .learner-nav .competition-nav-button img{display:inline-block}
+  #portal .learner-nav .competition-nav-button::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#ffe2a840 50%,transparent 70%);transform:translateX(-120%);animation:kos-shine 1.4s .5s ease-out 1 both}
+  #portal .learner-nav .competition-nav-button:hover{border-color:#e9b86a;color:#ffe7bd}
+  #portal .learner-nav .competition-nav-button[aria-pressed=true]{background:linear-gradient(135deg,#3b2d16 0%,#1e180f 70%);color:#fff3da;border-left-color:#ffd483}
+  @media (max-width:640px){#portal .learner-nav .competition-nav-button{grid-column:1/-1}}
+  @media (prefers-reduced-motion:reduce){#portal .learner-nav .competition-nav-button,#portal .learner-nav .competition-nav-button::after{animation:none}}
 
   /* Palmarés: la posición escrita; el primer puesto, en oro */
   #portal .championship-place{font-family:var(--kos-title);font-size:var(--kos-fs-lg);color:var(--kos-soft);background:transparent}
@@ -170,3 +177,5 @@
 .order-lines tfoot td{font-weight:700;border-bottom:0}
 .order-note{color:#666!important;font-size:12px}
 .order-sign{margin-top:28px!important}
+@keyframes kos-emerge{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes kos-shine{to{transform:translateX(120%)}}
