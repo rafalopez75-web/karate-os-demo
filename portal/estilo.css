@@ -1,0 +1,363 @@
+/* Karate OS · sistema visual de la app (auditoría de imagen, fases 1 y 2: docs/identity/AUDITORIA_IMAGEN_APP.md). Al final, el papel del pedido a proveedor (también al imprimir).
+   Solo cambia la apariencia de la app una vez dentro (#portal). No toca la pantalla de acceso aprobada (#login),
+   ni la impresión (certificados, mandatos), ni lo que hace cada pantalla.
+   Para cambiar un color, un radio o un tamaño de letra, cámbialo aquí en :root y no en cada regla. */
+
+@font-face{font-family:"Noto Serif JP KOS";src:url("../noto-serif-jp-bold.woff") format("woff");font-weight:700;font-display:swap}
+
+:root{
+  /* Color · oscuro (el de siempre). El claro está más abajo, en «Modo claro». */
+  --kos-scheme:dark;
+  --kos-page:#090b0d;         /* fondo de la página (también la pantalla de acceso) */
+  --kos-bg:#0b0c0e;           /* fondo con la app abierta */
+  --kos-surface:#131518;      /* la sección principal */
+  --kos-panel:#14171b;        /* diálogos y recuadros sueltos */
+  --kos-raised:#171b20;       /* filas y casillas */
+  --kos-field:#1e2227;
+  --kos-input:#0f1113;
+  --kos-hover:#22272e;
+  --kos-chip:#2a2f36;
+  --kos-sunken:#0e1014;
+  --kos-line:#25282d;
+  --kos-line-soft:#1c1f23;
+  --kos-rule:#2c3036;
+  --kos-rule-2:#393d42;
+  --kos-rule-soft:#22262b;
+  --kos-line-strong:#474a51;
+  --kos-ink:#f5f5f5;          /* texto principal heredado */
+  --kos-text:#ece8e3;
+  --kos-muted:#c3c6cb;
+  --kos-soft:#a29d97;
+  --kos-faint:#706b66;
+  --kos-off:#524d4a;
+  --kos-red:#c8202b;          /* la acción principal de cada pantalla */
+  --kos-red-ink:#ff7a72;      /* enlaces y acciones de texto */
+  --kos-red-soft:#ffadb0;
+  --kos-red-text:#ff8b82;
+  --kos-red-bright:#ff5962;
+  --kos-info:#4b7bb5;
+  --kos-info-link:#9cc2ff;
+  --kos-info-ink:#cfe3ff;
+  --kos-info-bg:#0f1c2a;
+  --kos-info-line:#2e5a8a;
+  --kos-ok-ink:#a6e7b7;
+  --kos-ok-bg:#173426;
+  --kos-ok-line:#2e8a4d;
+  --kos-warn-ink:#f4d19b;
+  --kos-warn-bg:#302518;
+  --kos-warn-bg-soft:#211a12;
+  --kos-warn-line:#80643c;
+  --kos-warn-strong:#b7791f;
+  --kos-alert-ink:#ffb4a6;
+  --kos-alert-bg:#2a1414;
+  --kos-alert-line:#8c2b2f;
+  --kos-gold:#f3d393;
+  --kos-gold-ink:#fff3d8;
+  --kos-gold-soft:#d9cbb6;
+  --kos-gold-bg:#2f2317;
+  --kos-gold-line:#8a6d40;
+  --kos-hot-bg:#54271f;
+  --kos-hot-ink:#fff4ee;
+  --kos-avatar-bg:#1b1d21;
+  --kos-avatar-ink:#dddddd;
+  --kos-nav-ink:#c9c4be;
+  --kos-nav-on:#ffffff;
+  --kos-nav-active:#ffffff08;
+  /* Forma */
+  --kos-r-sm:6px;
+  --kos-r-md:10px;
+  /* Letra */
+  --kos-fs-xs:12px;
+  --kos-fs-sm:14px;
+  --kos-fs-md:16px;
+  --kos-fs-lg:20px;
+  --kos-fs-xl:26px;
+  --kos-fs-2xl:34px;
+  --kos-title:"Noto Serif JP KOS",Georgia,serif;
+}
+
+@media screen{
+  /* El fondo nuevo, solo con la app abierta: la pantalla de acceso aprobada se queda como está */
+  body:has(#portal:not([hidden])){background:var(--kos-bg)}
+
+  /* Títulos con la voz de la marca (la misma tipografía que la web comercial) */
+  #portal h1,#portal h2,#portal-title{font-family:var(--kos-title);font-weight:700;letter-spacing:-.01em}
+  #portal-title{font-size:var(--kos-fs-xl)}
+  #portal h2{font-size:var(--kos-fs-lg)}
+  #portal h3,#portal h4{font-size:var(--kos-fs-md)}
+  #portal p:not([class]){color:var(--kos-soft)}
+  #portal label{color:var(--kos-soft)}
+
+  /* Un solo nivel de recuadro: la sección es la superficie; dentro, espacio y líneas finas */
+  #portal section,#portal article{box-shadow:none}
+  #management > section,#portal > section{background:var(--kos-surface);border:1px solid var(--kos-line);border-radius:var(--kos-r-md);padding:24px 28px}
+  #portal section section,#portal section article:not(.achievement-hero),#portal .dojo-card,#portal .home-today{
+    background:transparent;border:0;border-top:1px solid var(--kos-line);border-radius:0;padding:18px 0 4px;margin:8px 0}
+
+  /* Las filas de alumnos son botones: su texto conserva su peso normal */
+  #portal .student-row{font-weight:500}
+
+  /* Botones neutros; el rojo, solo para la acción principal */
+  #portal button,#portal .button-link{background:transparent;border:1px solid var(--kos-line);border-radius:var(--kos-r-sm);font-weight:600;color:var(--kos-text);padding:8px 12px}
+  #portal button:hover{border-color:var(--kos-line-strong)}
+  #portal button.primary{background:var(--kos-red);border-color:var(--kos-red);color:#fff}
+  #portal input,#portal select,#portal textarea{background:var(--kos-input);color:var(--kos-text);border:1px solid var(--kos-line);border-radius:var(--kos-r-sm)}
+
+  /* Menú: aspecto de lista de texto; la sección activa, con una barra roja (como el borde del obi).
+     Solo cambia la apariencia: cada entrada sigue en su sitio y hace lo mismo. */
+  #portal > nav button{background:transparent;border:0;border-left:2px solid transparent;border-radius:0;padding:7px 12px;font-weight:500;color:var(--kos-nav-ink);text-align:left}
+  #portal > nav button[aria-pressed=true]{border-left-color:var(--kos-red);color:var(--kos-nav-on);background:var(--kos-nav-active);font-weight:700}
+  #portal > nav button:hover{color:var(--kos-nav-on)}
+  #portal > nav button.primary{background:transparent;border-color:transparent;color:var(--kos-red-ink)}
+  #portal .nav-group-title{color:var(--kos-faint);font-size:11px;letter-spacing:.08em;font-weight:600;margin-top:14px}
+
+  /* Avisos: discretos, sin competir con la acción principal */
+  #management .kos-update{background:transparent;border:0;border-left:3px solid var(--kos-info);border-radius:0;padding:8px 14px;margin:0 0 10px;color:var(--kos-soft)}
+  #management .kos-update button,#management .kos-update button.primary{background:transparent;border:0;color:var(--kos-info-link);padding:0 6px;text-decoration:underline;font-weight:600}
+
+  /* Controles de la demo: más discretos */
+  #exam-simulation,#exam-window-notice{font-size:var(--kos-fs-xs);color:var(--kos-faint)}
+  #exam-simulation summary{color:var(--kos-faint)}
+
+  /* Inicio: cifras en línea, sin tarjetas; los ceros, apagados */
+  #portal .home-metrics{gap:0;border-top:1px solid var(--kos-line);border-bottom:1px solid var(--kos-line);margin:18px 0}
+  #portal .home-metrics > article.home-metric{background:transparent;border:0;border-right:1px solid var(--kos-line-soft);border-radius:0;padding:14px 16px;margin:0;min-height:0}
+  #portal .home-metrics > article.home-metric:last-child{border-right:0}
+  #portal .home-metrics button{border:0;padding:0;color:var(--kos-red-ink);font-weight:500;margin-top:6px;background:transparent}
+  #portal .home-metrics .kos-zero{opacity:.55}
+
+  /* Totales y tablas: cifras de ancho fijo y alineadas */
+  #portal .fees-totals{gap:0}
+  #portal .fees-total{background:transparent;border:0;border-left:1px solid var(--kos-line);border-radius:0;padding:4px 14px}
+  #portal table{font-variant-numeric:tabular-nums}
+  #portal td.kos-num,#portal th.kos-num{text-align:right}
+  #portal td.kos-empty{color:var(--kos-faint)}
+
+  /* El hilo del grado: el color del cinturón en cada alumno */
+  #portal .student-avatar{background:var(--kos-avatar-bg);color:var(--kos-avatar-ink);box-shadow:0 0 0 2px var(--belt,#4a4a4a)}
+  #portal .student-row{border-left:3px solid var(--belt,transparent)}
+
+  /* Portal del alumno: menú con aspecto de lista de texto */
+  #portal .learner-nav button{background:transparent;border:0;border-left:2px solid transparent;border-radius:0;font-weight:500;text-align:left}
+  #portal .learner-nav button[aria-pressed=true]{border-left-color:var(--kos-red);color:var(--kos-nav-on);font-weight:700;background:var(--kos-nav-active)}
+  /* Botón «Competición» del portal del alumno: solo aparece a quien compite y tiene una competición asignada.
+     Es el único botón dorado del menú y aparece con un destello la primera vez que se muestra. */
+  #portal .learner-nav .competition-nav-button{position:relative;overflow:hidden;margin-top:10px;padding:12px 14px;
+    border:1px solid #a8834a;border-left:3px solid #e9b86a;border-radius:var(--kos-r-sm);
+    background:linear-gradient(135deg,#2b2113 0%,#17130d 65%);color:#ffda9b;font-weight:700;letter-spacing:.02em;
+    box-shadow:0 0 0 1px #e9b86a1f,0 8px 22px -10px #e9b86a80;animation:kos-emerge .7s cubic-bezier(.2,.8,.2,1) both}
+  #portal .learner-nav .competition-nav-button img{display:inline-block}
+  #portal .learner-nav .competition-nav-button::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(110deg,transparent 30%,#ffe2a840 50%,transparent 70%);transform:translateX(-120%);
+    animation:kos-shine 1.4s .5s ease-out 1 both}
+  #portal .learner-nav .competition-nav-button:hover{border-color:#e9b86a;color:#ffe7bd}
+  #portal .learner-nav .competition-nav-button[aria-pressed=true]{background:linear-gradient(135deg,#3b2d16 0%,#1e180f 70%);
+    color:#fff3da;border-left-color:#ffd483}
+  @keyframes kos-emerge{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes kos-shine{to{transform:translateX(120%)}}
+  @media (max-width:640px){#portal .learner-nav .competition-nav-button{grid-column:1/-1}}
+  @media (prefers-reduced-motion:reduce){#portal .learner-nav .competition-nav-button,#portal .learner-nav .competition-nav-button::after{animation:none}}
+
+  /* Palmarés: la posición escrita; el primer puesto, en oro */
+  #portal .championship-place{font-family:var(--kos-title);font-size:var(--kos-fs-lg);color:var(--kos-soft);background:transparent}
+  #portal .championship-place.is-first{color:#e9b86a}
+
+  /* Cabecera de la app (no la de la pantalla de acceso): alineada con el contenido */
+  body:has(#portal:not([hidden])) > header{max-width:none;padding:14px 24px;border-bottom-color:var(--kos-line)}
+  body:has(#portal:not([hidden])) > header .brand{width:150px}
+
+  /* Cinturón de «Mis logros»: se mantienen la imagen y el panel (decisión del 29/11/2026); solo el título */
+  #portal .achievement-hero h3{font-family:var(--kos-title);font-size:clamp(32px,6vw,60px);letter-spacing:-.02em;line-height:.98}
+
+  /* Tienda: imagen del producto, existencias por talla y líneas de la entrada de mercancía */
+  #portal .shop-thumb{width:48px;height:48px;object-fit:cover;border-radius:var(--kos-r-sm);border:1px solid var(--kos-line);display:block;margin-bottom:4px}
+  #portal .shop-stock{display:flex;flex-wrap:wrap;gap:6px}
+  #portal .shop-stock label{display:grid;gap:2px;margin:0;font-size:var(--kos-fs-xs);color:var(--kos-soft)}
+  #portal .shop-stock .shop-number{max-width:64px;padding:4px 6px}
+  #portal .shop-catalog td small{color:var(--kos-faint);font-size:var(--kos-fs-xs)}
+  #portal .shop-line{display:flex;gap:12px;align-items:center}
+  #portal .shop-line img{width:56px;height:56px;object-fit:cover;border-radius:var(--kos-r-sm);border:1px solid var(--kos-line)}
+  #portal .shop-lines{border:1px solid var(--kos-line);border-radius:var(--kos-r-md);padding:8px 14px;margin:12px 0}
+  #portal .shop-lines legend{color:var(--kos-soft);font-size:var(--kos-fs-sm);padding:0 6px}
+
+  @media (max-width:700px){
+    #management > section,#portal > section{padding:18px 16px}
+    #portal .home-metrics{grid-template-columns:1fr 1fr}
+    #portal .home-metrics > article.home-metric:nth-child(2n){border-right:0}
+  }
+}
+
+/* Tienda: aviso de reposición, pedidos propuestos y tallas en el mínimo (pantalla) */
+@media screen{
+  #portal .shop-reorder{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-left:3px solid #e9b86a;padding:8px 14px;margin:0 0 14px;color:var(--kos-soft)}
+  #portal .shop-order-draft{border-top:1px solid var(--kos-line);padding:14px 0}
+  #portal .shop-stock label.is-low{color:var(--kos-red-ink)}
+  #portal .shop-stock label.is-low .shop-number{border-color:var(--kos-red)}
+  #portal .shop-limits{white-space:nowrap}
+  #portal .shop-limits .shop-number{max-width:64px;padding:4px 6px;margin-right:4px}
+}
+
+/* Pedido a proveedor: papel blanco, en pantalla y al imprimir o guardar en PDF */
+.order-paper{font:14px/1.45 "Noto Sans Portal",system-ui,sans-serif;color:#171717}
+.order-paper h2{font-family:"Noto Serif JP KOS",Georgia,serif;font-size:28px;margin:0 0 6px;color:#171717}
+.order-paper h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#8a1c22;margin:0 0 6px}
+.order-paper p{margin:2px 0;color:#171717}
+.order-head{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #c8102e;padding-bottom:12px;margin-bottom:14px}
+.order-brand{display:flex;gap:12px;align-items:flex-start}
+.order-brand strong{display:block;font-size:17px}
+.order-logo{width:64px;height:64px;object-fit:contain}
+/* Logo del dojo en los documentos (recibos, mandatos, certificados, listados) y en «Mi dojo». */
+.document-letterhead{display:flex;justify-content:flex-start;margin-bottom:12px}
+.document-logo{width:auto;height:64px;max-width:200px;object-fit:contain}
+.dojo-logo-row{display:flex;align-items:center;gap:12px;margin:8px 0}
+.dojo-logo-preview{height:72px;width:auto;max-width:220px;object-fit:contain;background:#fff;border-radius:var(--kos-r-sm);padding:6px}
+.roster-logo{height:56px;width:auto;max-width:180px;object-fit:contain;margin-bottom:6px}
+.certificate-logo{display:block;height:88px;width:auto;max-width:240px;object-fit:contain;margin:0 auto 10px}
+.certificate-signatures{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 28px;margin:28px auto 8px}
+.certificate-signature{display:grid;justify-items:center;align-content:start;gap:2px;width:190px}
+.certificate-signature-line{display:block;width:100%;border-top:1px solid #49352e;margin-bottom:6px}
+.certificate-signature-ink{display:block;min-height:34px;font-family:"Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT",cursive;font-size:26px;font-style:italic;line-height:1.2;color:#1f2f5a;transform:rotate(-4deg);white-space:nowrap}
+.certificate-date{font-weight:700}
+.certificate-signature b{font-family:Georgia,serif;font-size:var(--kos-fs-md);color:#251b17}
+.certificate-signature span:last-child{font-size:var(--kos-fs-sm);color:#49352e}
+.order-title{text-align:right}
+.order-label{color:#666;margin-right:6px}
+.order-parties{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:16px}
+.order-parties .order-party{border:1px solid #ddd;border-radius:6px;padding:10px 12px;background:#fff}
+.order-notes{margin-top:8px}
+.order-lines{width:100%;border-collapse:collapse;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.order-lines th,.order-lines td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}
+.order-lines th{background:#f4f1ee;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.order-lines td:nth-child(n+3),.order-lines th:nth-child(n+3){text-align:right}
+.order-lines tfoot td{font-weight:700;border-bottom:0}
+.order-note{color:#666!important;font-size:12px}
+.order-sign{margin-top:28px!important}
+
+/* ---------------------------------------------------------------------------------------------------------
+   Modo claro «crudo» (decisión del 09/12/2026: diseño híbrido).
+   tema.js pone data-tema="claro" u "oscuro" en <html> según el interruptor Auto · Claro · Oscuro (Auto sigue al sistema).
+   Solo con la app abierta: la pantalla de acceso aprobada se queda oscura. La impresión no cambia.
+   En el ordenador, el centro de control mantiene la cabecera y el menú en negro (la barra roja del obi). */
+@media screen{
+  html[data-tema=claro] body:has(#portal:not([hidden])){
+    --kos-scheme:light;
+    --kos-page:#e7e0d3;
+    --kos-bg:#e7e0d3;
+    --kos-surface:#fffdf9;
+    --kos-panel:#fffdf9;
+    --kos-raised:#fffdf9;
+    --kos-field:#f7f3ec;
+    --kos-input:#f7f3ec;
+    --kos-hover:#f4eee4;
+    --kos-chip:#f1ebe0;
+    --kos-sunken:#f5efe4;
+    --kos-line:#e3dacb;
+    --kos-line-soft:#ebe3d4;
+    --kos-rule:#e3dacb;
+    --kos-rule-2:#e3dacb;
+    --kos-rule-soft:#ece4d6;
+    --kos-line-strong:#b9ab94;
+    --kos-ink:#211a14;
+    --kos-text:#211a14;
+    --kos-muted:#4f4438;
+    --kos-soft:#5f5347;
+    --kos-faint:#7c6f5e;
+    --kos-off:#b9ad99;
+    --kos-red:#bf1e29;
+    --kos-red-ink:#a3221a;
+    --kos-red-soft:#a3221a;
+    --kos-red-text:#a3221a;
+    --kos-red-bright:#bf1e29;
+    --kos-info:#2d5e96;
+    --kos-info-link:#2d5e96;
+    --kos-info-ink:#234f80;
+    --kos-info-bg:#e8eef7;
+    --kos-info-line:#9db9da;
+    --kos-ok-ink:#22663f;
+    --kos-ok-bg:#e3f1e7;
+    --kos-ok-line:#8cc0a0;
+    --kos-warn-ink:#7a5418;
+    --kos-warn-bg:#f7ecd4;
+    --kos-warn-bg-soft:#f8eedb;
+    --kos-warn-line:#d7bd8a;
+    --kos-warn-strong:#b7791f;
+    --kos-alert-ink:#a3221a;
+    --kos-alert-bg:#fbe9e6;
+    --kos-alert-line:#e2a9a3;
+    --kos-gold:#7a5418;
+    --kos-gold-ink:#3d2a10;
+    --kos-gold-soft:#5e4a2e;
+    --kos-gold-bg:#f7ecd4;
+    --kos-gold-line:#c9a464;
+    --kos-hot-bg:#fde4d8;
+    --kos-hot-ink:#8a2c12;
+    --kos-avatar-bg:#efe7d9;
+    --kos-avatar-ink:#211a14;
+    --kos-nav-ink:#5a4e41;
+    --kos-nav-on:#211a14;
+    --kos-nav-active:#e9dfcd;
+  }
+  /* Identidad «de dojo» (11/12): nada de tarjetas redondeadas con sombra de plantilla.
+     Esquinas casi rectas, líneas finas como un papel de registro y un filete de tinta arriba de la sección. */
+  html[data-tema=claro] body:has(#portal:not([hidden])){--kos-r-sm:2px;--kos-r-md:3px}
+  html[data-tema=claro] body:has(#portal:not([hidden])) :is(section,article,dialog,details,fieldset,button,input,select,textarea,a.button,.button-link,
+    .student-list,.home-setup,.home-metric,.fees-total,.fees-bulk,.fee-single,.dojo-card,.dojo-list li,.dojo-steps li,.form-section,.kos-feature,
+    .license-status,.kos-tag,.student-state,.eligibility-badge,.competitor-badge,.agenda-item,.agenda-tile,.agenda-description,.qr-tile,
+    .championship-icon,.teacher-footer,.teacher-footer-icon,.access-invite,.att-cell,.guardian-note,.kos-update,.learner-event-fold > summary){border-radius:var(--kos-r-sm)}
+  html[data-tema=claro] #management > section,html[data-tema=claro] #portal > section{border-radius:var(--kos-r-md);border:1px solid var(--kos-line);border-top:3px solid var(--kos-text);box-shadow:none}
+  html[data-tema=claro] #portal .learner-nav .competition-nav-button{box-shadow:none}
+  /* El cinturón, como en el tablero de nombres del dojo: la inicial en una placa y el color del obi debajo */
+  html[data-tema=claro] #portal .student-avatar{border-radius:var(--kos-r-sm);box-shadow:none;border:1px solid var(--kos-line-strong);border-bottom:5px solid var(--belt,var(--kos-line-strong))}
+  html[data-tema=claro] #portal .student-row{border-left-width:4px}
+  html[data-tema=claro] .learner-event-fold > summary{background:var(--kos-chip);border-color:var(--kos-line)}
+  html[data-tema=claro] .learner-event-fold-text small,html[data-tema=claro] .learner-event-fold-action{color:var(--kos-soft)}
+  /* Etiquetas como en un registro: pequeñas, en mayúsculas y espaciadas; el dato, claro debajo */
+  html[data-tema=claro] #portal .profile-fields dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--kos-faint)}
+  html[data-tema=claro] #portal .profile-fields dd{font-weight:500;color:var(--kos-text)}
+  /* Campos como en un impreso: relleno suave y la línea de tinta abajo */
+  html[data-tema=claro] body:has(#portal:not([hidden])) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea){background:var(--kos-input);border-color:transparent transparent var(--kos-line-strong)}
+  html[data-tema=claro] body:has(#portal:not([hidden])) :is(input,select,textarea):focus-visible{border-bottom-color:var(--kos-text);outline:2px solid var(--kos-text);outline-offset:-2px}
+  html[data-tema=claro] #portal .student-row:hover{background:var(--kos-hover)}
+  /* El logo con «KARATE» en tinta sobre la cabecera clara */
+  html[data-tema=claro] body:has(#portal:not([hidden])) > header .brand{content:url("karate-os-wordmark-tinta.png")}
+  /* Botón «Competición»: sigue siendo el único dorado, en versión clara */
+  html[data-tema=claro] #portal .learner-nav .competition-nav-button{border-color:var(--kos-gold-line);border-left-color:#b8892f;
+    background:linear-gradient(135deg,#fbf1dc 0%,#f2e0b8 70%);color:#6b4710;box-shadow:0 0 0 1px #c9a46422,0 8px 22px -12px #b8892f90}
+  html[data-tema=claro] #portal .learner-nav .competition-nav-button:hover{color:#4f3409;border-color:#b8892f}
+  html[data-tema=claro] #portal .learner-nav .competition-nav-button[aria-pressed=true]{background:linear-gradient(135deg,#f6e3bb 0%,#ecd29c 70%);color:#4f3409;border-left-color:#9a6f22}
+  html[data-tema=claro] #portal .learner-nav .competition-nav-button::after{background:linear-gradient(110deg,transparent 30%,#ffffffa0 50%,transparent 70%)}
+  html[data-tema=claro] #portal .championship-place.is-first,html[data-tema=claro] #portal .shop-reorder{color:var(--kos-gold);border-left-color:var(--kos-gold-line)}
+  /* Aviso del profesorado (dorado) */
+  html[data-tema=claro] .teacher-footer{background:linear-gradient(135deg,#fbf1dc,#f4e6c8);border-color:var(--kos-gold-line);color:var(--kos-gold-ink)}
+  html[data-tema=claro] .teacher-footer h3{color:#6b4710}
+  html[data-tema=claro] .teacher-footer p{color:var(--kos-gold-soft)}
+  html[data-tema=claro] .teacher-footer-icon,html[data-tema=claro] .teacher-footer-icon::after{background:#fff8ea}
+  html[data-tema=claro] .teacher-footer-icon{border-color:var(--kos-gold-line);color:#9a6a1c}
+
+  /* Diseño híbrido: en el ordenador, cabecera y menú del centro de control en negro tinta */
+  @media (min-width:900px){
+    html[data-tema=claro] body:has(#portal.control-portal:not([hidden])){background:linear-gradient(90deg,#111111 0 248px,#232323 248px 249px,var(--kos-bg) 249px) fixed}
+    html[data-tema=claro] body:has(#portal.control-portal:not([hidden])) > header,
+    html[data-tema=claro] #portal.control-portal > nav{
+      --kos-scheme:dark;--kos-text:#ece8e3;--kos-soft:#a29d97;--kos-faint:#7f786f;--kos-line:#2c2c2c;--kos-line-strong:#474a51;
+      --kos-red-ink:#ff7a72;--kos-red-soft:#ffadb0;--kos-red-text:#ff8b82;--kos-nav-ink:#c9c3bb;--kos-nav-on:#ffffff;--kos-nav-active:#ffffff0f;
+      --kos-hot-bg:#54271f;--kos-hot-ink:#fff4ee;--kos-bg:#111111}
+    html[data-tema=claro] body:has(#portal.control-portal:not([hidden])) > header{background:#111111;border-bottom-color:#232323}
+    html[data-tema=claro] body:has(#portal.control-portal:not([hidden])) > header .brand{content:normal}
+    html[data-tema=claro] body:has(#portal.control-portal:not([hidden])) main{max-width:none;margin:0;padding:0 32px 32px 0}
+    html[data-tema=claro] #portal.control-portal{grid-template-columns:248px minmax(0,1fr);gap:0 40px}
+    html[data-tema=claro] #portal.control-portal > *{grid-column:2}
+    html[data-tema=claro] #portal.control-portal > h1{margin-top:28px}
+    html[data-tema=claro] #portal.control-portal > nav{grid-column:1;grid-row:1 / span 40;top:0;padding:22px 14px 24px;gap:2px}
+  }
+}
+
+/* Interruptor Auto · Claro · Oscuro de la cabecera (solo con la app abierta) */
+.kos-tema{display:none;gap:0;padding:0;margin-left:auto;border:1px solid var(--kos-line);border-radius:var(--kos-r-sm);overflow:hidden}
+body:has(#portal:not([hidden])) .kos-tema{display:inline-flex}
+.kos-tema button{min-height:32px;padding:4px 12px;border:0;border-radius:0;background:transparent;color:var(--kos-soft);font-size:var(--kos-fs-sm);font-weight:600;white-space:nowrap}
+.kos-tema button:hover{color:var(--kos-text)}
+.kos-tema button+button{border-left:1px solid var(--kos-line)}
+.kos-tema button[aria-pressed=true]{background:var(--kos-text);color:var(--kos-bg)}
+.kos-tema svg{width:16px;height:16px;vertical-align:-3px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (max-width:640px){.kos-tema button{padding:4px 9px}.kos-tema svg{margin-right:0}.kos-tema span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
